@@ -1,0 +1,13 @@
+{
+  "name": "school-management",
+  "private": true,
+  "description": "SchoolHub — plateforme SaaS multi-écoles (déploiement en un seul service : l'API Express sert aussi l'interface React compilée)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix server install && npm --prefix client install --include=dev && npm --prefix client run build",
+    "start": "npm --prefix server run db:init && npm --prefix server start",
+    "start:demo": "npm --prefix server run db:init && npm --prefix server run db:seed && npm --prefix server start",
+    "test": "npm --prefix server run test:smoke"
+  }
+}

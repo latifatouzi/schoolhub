@@ -1,0 +1,25 @@
+# Tout lancer avec PostgreSQL :  docker compose up -d   →  http://localhost:5000
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: school_management
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 5s, retries: 10 }
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["5000:5000"]
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/school_management
+      JWT_SECRET: ${JWT_SECRET:-remplacez-par-une-longue-chaine-aleatoire-de-64-caracteres-minimum}
+      CLIENT_URL: http://localhost:5000
+      DB_POOL_MAX: "20"
+volumes:
+  pgdata:

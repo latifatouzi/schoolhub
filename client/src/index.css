@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Thème violet : les palettes « blue » et « indigo » utilisées dans toute l'interface
+   sont redéfinies en violet / pourpre (une seule source de vérité pour la charte graphique). */
+@theme {
+  --color-blue-50: oklch(96.9% 0.016 293.756);
+  --color-blue-100: oklch(94.3% 0.029 294.588);
+  --color-blue-200: oklch(89.4% 0.057 293.283);
+  --color-blue-300: oklch(81.1% 0.111 293.571);
+  --color-blue-400: oklch(70.2% 0.183 293.541);
+  --color-blue-500: oklch(60.6% 0.25 292.717);
+  --color-blue-600: oklch(54.1% 0.281 293.009);
+  --color-blue-700: oklch(49.1% 0.27 292.581);
+  --color-blue-800: oklch(43.2% 0.232 292.759);
+  --color-blue-900: oklch(38% 0.189 293.745);
+  --color-blue-950: oklch(28.3% 0.141 291.089);
+  --color-indigo-50: oklch(97.7% 0.014 308.299);
+  --color-indigo-100: oklch(94.6% 0.033 307.174);
+  --color-indigo-200: oklch(90.2% 0.063 306.703);
+  --color-indigo-300: oklch(82.7% 0.119 306.383);
+  --color-indigo-400: oklch(71.4% 0.203 305.504);
+  --color-indigo-500: oklch(62.7% 0.265 303.9);
+  --color-indigo-600: oklch(55.8% 0.288 302.321);
+  --color-indigo-700: oklch(49.6% 0.265 301.924);
+  --color-indigo-800: oklch(43.8% 0.218 303.724);
+  --color-indigo-900: oklch(38.1% 0.176 304.987);
+  --color-indigo-950: oklch(29.1% 0.149 302.717);
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

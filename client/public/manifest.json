@@ -1,0 +1,9 @@
+{
+  "short_name": "SchoolHub",
+  "name": "SchoolHub — Gestion scolaire multi-écoles",
+  "start_url": "/",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "display": "standalone",
+  "orientation": "portrait"
+}
